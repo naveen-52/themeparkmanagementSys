@@ -1,0 +1,55 @@
+# ============================================================
+# ThemeParkBuddy – application.yml (CLEAN VERSION)
+# ============================================================
+
+spring:
+  application:
+    name: ThemeParkBuddy
+
+  # ================= DATABASE (H2 - TEMP FOR DEV) =================
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: ""
+
+  # ================= JPA / HIBERNATE =================
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ================= SQL INIT (seed data) =================
+  sql:
+    init:
+      mode: always
+
+  # ================= H2 CONSOLE =================
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # ================= JACKSON =================
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+# ================= SERVER =================
+server:
+  port: 8080
+
+# ================= LOGGING =================
+logging:
+  level:
+    root: INFO
+    com.tpb: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# ================= SECURITY =================
+jwt:
+  secret: "VGhpcy1pcy1hLXNlY3VyZS1rZXktbXVzdC1iZS0yNTZiaXQtYXQtbGVhc3QtYXctZXhhbXBsZS1wcm9kdWN0aW9u"
